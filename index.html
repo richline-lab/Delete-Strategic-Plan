@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخطة الاستراتيجية الشاملة - منصة Delete.sa</title>
+    <!-- تغيير Favicon لأيقونة تقرير/مستند -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'></path><polyline points='14 2 14 8 20 8'></polyline><line x1='16' y1='13' x2='8' y2='13'></line><line x1='16' y1='17' x2='8' y2='17'></line><polyline points='10 9 9 9 8 9'></polyline></svg>" type="image/svg+xml">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            900: '#020617',
+                            800: '#0f172a',
+                            700: '#1e293b',
+                        },
+                        brand: {
+                            blue: '#38bdf8',
+                            gold: '#f59e0b',
+                            red: '#ef4444',
+                            green: '#10b981',
+                            purple: '#a855f7'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to left, #38bdf8, #818cf8, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+        /* Floating Button Animation */
+        @keyframes float-btn {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .animate-float-btn {
+            animation: float-btn 3.5s ease-in-out infinite;
+        }
+
+        /* Iframe Scrollbar override */
+        iframe {
+            color-scheme: dark;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-blue selection:text-white flex flex-col min-h-screen">
+
+    <!-- Background Effects -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-brand-blue/10 blur-[150px] animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-brand-purple/10 blur-[150px] animate-pulse-slow delay-1000"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 glass-card border-b-0 border-white/5 transition-all duration-300" id="header">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- استبدال النص بشعار Richline وتفعيل النقر مع Hover Animation -->
+                <a href="https://richline.sa/" target="_blank" class="h-10 flex items-center group">
+                    <img src="https://i.postimg.cc/Fzy9mgVT/imgi-1-Asset-1.png" alt="Richline Logo" class="h-full w-auto object-contain drop-shadow-md transition-all duration-300 transform group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(56,189,248,0.6)]">
+                </a>
+            </div>
+            <div class="hidden md:flex gap-6 items-center text-sm font-medium text-slate-300">
+                <a href="#uiux" class="hover:text-white transition-colors">البرمجة والتصميم</a>
+                <a href="#seo" class="hover:text-white transition-colors">خطة الـ SEO</a>
+                <a href="#ads" class="hover:text-white transition-colors">الحملات الإعلانية</a>
+            </div>
+            <a href="#pricing" class="hidden md:flex px-6 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all text-sm font-bold text-white shadow-lg">
+                عرض السعر الشامل
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-6">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-blue/10 border border-brand-blue/20 text-brand-blue text-sm font-bold mb-8 shadow-[0_0_15px_rgba(56,189,248,0.2)]">
+                <span class="w-2 h-2 rounded-full bg-brand-blue animate-pulse"></span>
+                خطة استراتيجية رقمية مخصصة
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-black mb-6 leading-[1.2]">
+                إعادة بناء الهوية الرقمية لمنصة <br />
+                <span class="gradient-text">Delete.sa</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed mb-12">
+                دليل شامل يغطي إعادة هيكلة وبرمجة الموقع على WordPress، خطة سيو تقنية ومحتوى متكاملة، وإطلاق حملات إعلانية عالية الدقة لجلب العملاء ذوي النية العالية.
+            </p>
+        </div>
+    </section>
+
+    <!-- UI/UX & Web Development (WordPress) -->
+    <section id="uiux" class="py-16 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-blue font-bold text-sm tracking-wider uppercase mb-2 block">Web Redesign & Development</span>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">تصميم وبرمجة الموقع (WordPress)</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">إعادة بناء المنصة بالكامل لتكون الوجهة الأكثر أماناً وموثوقية في تقديم خدمات الأمن الرقمي.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- UI/UX Features -->
+                <div class="glass-card p-8 rounded-3xl reveal lg:col-span-1 border-t-4 border-t-brand-blue">
+                    <div class="w-12 h-12 rounded-xl bg-brand-blue/20 flex items-center justify-center mb-6 text-brand-blue">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">واجهة وتجربة المستخدم (UI/UX)</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-sm text-slate-300">
+                            <span class="text-brand-blue mt-1">✦</span>
+                            <span><strong>Dark Theme Aesthetic:</strong> تصميم بألوان داكنة تعكس الجدية، الأمان، والاحترافية العالية.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-slate-300">
+                            <span class="text-brand-blue mt-1">✦</span>
+                            <span><strong>Mobile-First Design:</strong> تحسين التجربة للموبايل بشكل كامل نظراً لأن 85% من الزيارات تأتي عبر الجوال.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-slate-300">
+                            <span class="text-brand-blue mt-1">✦</span>
+                            <span><strong>Conversion UI:</strong> أزرار CTA عائمة (WhatsApp/Emergency Call) لضمان سرعة تواصل الضحية.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- WordPress Development -->
+                <div class="glass-card p-8 rounded-3xl reveal delay-100 lg:col-span-2 border-t-4 border-t-brand-purple relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-brand-purple/10 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-purple/20 flex items-center justify-center mb-6 text-brand-purple relative z-10">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 relative z-10">تطوير ووردبريس (WP Development)</h3>
+                    <p class="text-slate-400 mb-6 text-sm">سيتم بناء الموقع على نظام إدارة المحتوى WordPress ببرمجة قالب (Custom Theme) خفيف وسريع، مع معالجة كافة الأخطاء البرمجية الحالية (Code refactoring).</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <h4 class="font-bold text-white text-sm mb-2 text-brand-purple">تحسين السرعة والأداء</h4>
+                            <p class="text-xs text-slate-400">تحسين نسبة Text-to-HTML المنخفضة (0.03 حالياً)، وتنظيف الأكواد الزائدة. دمج إضافة WP Rocket للحصول على أفضل سرعة استجابة.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <h4 class="font-bold text-white text-sm mb-2 text-brand-purple">الحماية والأمان (Security)</h4>
+                            <p class="text-xs text-slate-400">تأمين لوحة التحكم والنماذج لمنع الاختراقات (Wordfence / iThemes Security)، وهو أمر حتمي لموقع يقدم خدمات الأمن الرقمي.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <h4 class="font-bold text-white text-sm mb-2 text-brand-purple">معالجة أخطاء الروابط والـ API</h4>
+                            <p class="text-xs text-slate-400">إصلاح أخطاء (429 Too Many Requests) في روابط الواتساب، وأخطاء (403 Forbidden) المتعلقة بملفات الـ Sitemap.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <h4 class="font-bold text-white text-sm mb-2 text-brand-purple">تهيئة البنية التحتية للسيو</h4>
+                            <p class="text-xs text-slate-400">دمج RankMath/Yoast SEO بشكل احترافي، وإضافة Schema Markup (Local Business) المفقودة لتعزيز الظهور المحلي.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Website Showcase (Live Iframe View) -->
+            <div class="mt-12 glass-card p-8 md:p-12 rounded-[2rem] reveal border-t-4 border-t-brand-purple relative overflow-hidden shadow-2xl">
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-blue/5 via-transparent to-brand-purple/5 opacity-50 transition-opacity duration-700"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row gap-10 items-center">
+                    <div class="lg:w-5/12">
+                        <span class="px-4 py-1.5 bg-brand-purple/20 text-brand-purple text-xs font-bold rounded-full mb-6 inline-flex items-center gap-2 border border-brand-purple/20">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            عرض حي (Live Prototype)
+                        </span>
+                        <h3 class="text-3xl font-bold mb-4 text-white leading-tight">استكشف الواجهة التفاعلية المقترحة</h3>
+                        <p class="text-slate-400 mb-8 text-sm leading-relaxed">
+                            لقد قمنا بتطوير نموذج حي تفاعلي بالكامل يوضح التوجه البصري الجديد للموقع، معتمدين على ألوان داكنة تعكس الاحترافية والأمان، وتأثيرات زجاجية (Glassmorphism) عصرية، بالإضافة إلى إحصائيات تفاعلية وأزرار تواصل لضمان أعلى معدلات التحويل. يمكنك التمرير (Scroll) داخل المتصفح المصغر لاستكشاف الموقع.
+                        </p>
+                        <a href="https://richline-lab.github.io/Delete-Demo-Website/" target="_blank" class="inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold py-3.5 px-8 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] w-full sm:w-auto">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            فتح النموذج بملء الشاشة
+                        </a>
+                    </div>
+                    <div class="lg:w-7/12 w-full flex justify-center">
+                        <!-- Enhanced Mobile Device Mockup -->
+                        <div class="relative mx-auto border-[#1e293b] bg-[#1e293b] border-[12px] rounded-[2.5rem] h-[650px] w-[340px] sm:w-[375px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] transform transition-transform duration-500 hover:scale-[1.02]">
+                            <!-- Camera Notch -->
+                            <div class="absolute top-0 inset-x-0 h-6 flex justify-center z-20 pointer-events-none">
+                                <div class="w-32 h-6 bg-[#1e293b] rounded-b-[1.2rem]"></div>
+                            </div>
+                            <!-- Side Buttons -->
+                            <div class="absolute -left-[15px] top-[100px] rounded-l-lg w-[3px] h-[40px] bg-[#334155]"></div>
+                            <div class="absolute -left-[15px] top-[150px] rounded-l-lg w-[3px] h-[40px] bg-[#334155]"></div>
+                            <div class="absolute -right-[15px] top-[120px] rounded-r-lg w-[3px] h-[55px] bg-[#334155]"></div>
+                            
+                            <!-- Live Iframe -->
+                            <div class="rounded-[1.8rem] overflow-hidden w-full h-full bg-[#010516] relative mask-image: radial-gradient(white, black)">
+                                <iframe src="https://richline-lab.github.io/Delete-Demo-Website/" class="absolute inset-0 w-full h-full border-0" title="Delete.sa Live Demo Preview" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEO Section -->
+    <section id="seo" class="py-16 px-6 relative z-10 bg-black/30 border-y border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-green font-bold text-sm tracking-wider uppercase mb-2 block">Search Engine Optimization</span>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">خطة السيو الشاملة</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">معالجة المشاكل التقنية وتأسيس بنية محتوى قوية تتصدر نتائج البحث وتجلب عملاء مستهدفين.</p>
+            </div>
+
+            <!-- Technical SEO Fixes -->
+            <div class="mb-12 reveal">
+                <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                    <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    معالجة الأخطاء التقنية (Technical SEO Audit Fixes)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card p-5 rounded-2xl border-l-2 border-red-500">
+                        <h4 class="font-bold text-sm text-white mb-2">العلامات الوصفية (Meta)</h4>
+                        <p class="text-xs text-slate-400">إضافة Meta Descriptions مفقودة (8 صفحات)، وتقصير الأوصاف الطويلة (فوق 155 حرف)، وتطويل القصيرة (تحت 70 حرف).</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border-l-2 border-red-500">
+                        <h4 class="font-bold text-sm text-white mb-2">عناوين الصفحات (Titles)</h4>
+                        <p class="text-xs text-slate-400">تعديل العناوين التي تتجاوز 60 حرف، وتحسين العناوين القصيرة (تحت 30 حرف) لتشمل كلمات مفتاحية مستهدفة.</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border-l-2 border-red-500">
+                        <h4 class="font-bold text-sm text-white mb-2">هيكلة الترويسات (H1, H2)</h4>
+                        <p class="text-xs text-slate-400">إصلاح H1 المكررة في الصفحة الرئيسية، وإضافة وسوم H2 المفقودة في صفحات المدونة والخدمات لتسلسل منطقي.</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border-l-2 border-red-500">
+                        <h4 class="font-bold text-sm text-white mb-2">المحتوى والروابط (Links)</h4>
+                        <p class="text-xs text-slate-400">إزالة وسوم Nofollow من الروابط الداخلية، وزيادة كثافة المحتوى في الصفحات الضعيفة (Low Word Count).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Strategy -->
+            <div class="glass-card p-8 md:p-12 rounded-3xl reveal delay-100 border border-brand-green/20">
+                <div class="flex flex-col md:flex-row gap-12">
+                    <div class="md:w-1/3">
+                        <h3 class="text-2xl font-bold mb-4 text-white">خطة المحتوى والتهيئة (3 أشهر)</h3>
+                        <p class="text-sm text-slate-400 mb-6">الربط الكامل مع أدوات جوجل (Search Console, Analytics, Tag Manager). والبدء بضخ محتوى قوي وحصري للسيطرة على الكلمات المفتاحية المتعلقة بالابتزاز والحماية.</p>
+                        
+                        <div class="bg-navy-800 p-4 rounded-xl border border-white/5 mb-4">
+                            <span class="block text-brand-green font-bold text-2xl mb-1">30</span>
+                            <span class="text-sm text-slate-300">مقال حصري سيتم كتابته وتهيئته</span>
+                        </div>
+                        <div class="bg-navy-800 p-4 rounded-xl border border-white/5">
+                            <span class="block text-brand-green font-bold text-2xl mb-1">4</span>
+                            <span class="text-sm text-slate-300">صفحات خدمات رئيسية معتمدة على البحث</span>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-2/3">
+                        <h4 class="font-bold text-lg mb-4 text-brand-green">أبرز الكلمات المفتاحية المستهدفة (من ملف البحث):</h4>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-slate-300">ما هي التهديدات في العالم الرقمي؟</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-slate-300">الابتزاز الإلكتروني</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-slate-300">كيف أتعامل مع الابتزاز</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-slate-300">تنظيف السمعة الرقمية</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-slate-300">حماية الهوية الرقمية</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-slate-300">حذف محتوى من الإنترنت</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-slate-300">اختراق حسابات التواصل الاجتماعي</span>
+                        </div>
+
+                        <h4 class="font-bold text-lg mb-4 text-brand-green">معايير التهيئة لكل مقال وخدمة:</h4>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <li class="flex items-center gap-2 text-sm text-slate-300">
+                                <svg class="w-4 h-4 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                صياغة (Meta Title & Description)
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-slate-300">
+                                <svg class="w-4 h-4 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                إضافة وسوم (Tags) دقيقة
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-slate-300">
+                                <svg class="w-4 h-4 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                تصميم صور خاصة بالمقالات
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-slate-300">
+                                <svg class="w-4 h-4 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                إضافة كلمات مفتاحية للصور (Alt Tags)
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-slate-300">
+                                <svg class="w-4 h-4 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                بناء شبكة روابط داخلية (Internal Links)
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-slate-300">
+                                <svg class="w-4 h-4 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                تقرير شهري مفصل للنتائج
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Buying Section -->
+    <section id="ads" class="py-16 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-gold font-bold text-sm tracking-wider uppercase mb-2 block">Google Ads Strategy</span>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">خطة الحملات الإعلانية (Media Buying)</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">خطة محكمة للسيطرة على شبكة البحث، تستهدف الضحايا بشكل مباشر وتقدم لهم الحل السريع والموثوق.</p>
+            </div>
+
+            <!-- Audience & Targeting -->
+            <div class="flex flex-wrap gap-3 justify-center mb-10 reveal">
+                <div class="px-5 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-slate-300">📍 جميع مناطق السعودية</div>
+                <div class="px-5 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-slate-300">👥 الفئة: 18 - 45 سنة</div>
+                <div class="px-5 py-2 rounded-full bg-white/5 border border-brand-gold/30 text-xs font-bold text-brand-gold">📱 Mobile First (85%)</div>
+                <div class="px-5 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-slate-300">⏱️ رفع المزايدة من 8 م - 2 ص</div>
+                <div class="px-5 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-slate-300">🎯 مطابقة: تقريبية معدلة + عبارة</div>
+            </div>
+
+            <!-- Main KPI Box -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 reveal delay-100">
+                <div class="glass-card p-6 rounded-2xl text-center border-b-2 border-brand-gold">
+                    <div class="text-xs text-slate-400 mb-2">الميزانية الشهرية</div>
+                    <div class="font-black text-2xl text-white">3,000 - 4,000<span class="text-sm font-normal text-slate-500 ml-1">ر.س</span></div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center border-b-2 border-brand-gold">
+                    <div class="text-xs text-slate-400 mb-2">تكلفة النقرة (CPC) المتوقعة</div>
+                    <div class="font-black text-2xl text-white">6 - 14<span class="text-sm font-normal text-slate-500 ml-1">ر.س</span></div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center border-b-2 border-brand-gold">
+                    <div class="text-xs text-slate-400 mb-2">النقرات الشهرية المتوقعة</div>
+                    <div class="font-black text-2xl text-white">250 - 580</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center border-b-2 border-brand-gold">
+                    <div class="text-xs text-slate-400 mb-2">معدل التحويل (CVR)</div>
+                    <div class="font-black text-2xl text-white">8 - 15%</div>
+                </div>
+            </div>
+
+            <!-- Campaigns Details -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Blackmail Campaign -->
+                <div class="glass-card p-8 rounded-3xl reveal relative overflow-hidden group hover:border-red-500/50 transition-colors">
+                    <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-red-500 to-transparent"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="px-2 py-1 bg-red-500/20 text-red-400 text-xs font-bold rounded mb-2 inline-block">أولوية قصوى (57%)</span>
+                            <h3 class="font-bold text-xl text-white">حملة الابتزاز الإلكتروني</h3>
+                        </div>
+                        <div class="text-xl font-black text-white">2,000 <span class="text-xs font-normal text-slate-400">ر.س</span></div>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-4">الهدف: تحويلات مباشرة وطارئة (اتصال + واتساب).</p>
+                    <div class="space-y-2">
+                        <span class="inline-block px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">ابتزاز إلكتروني</span>
+                        <span class="inline-block px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">مبتز يهددني</span>
+                        <span class="inline-block px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">حل ابتزاز</span>
+                        <span class="inline-block px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">تهديد بنشر صور</span>
+                        <span class="inline-block px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">بلاغ ابتزاز</span>
+                    </div>
+                </div>
+
+                <!-- Content Deletion Campaign -->
+                <div class="glass-card p-8 rounded-3xl reveal delay-100 relative overflow-hidden group hover:border-brand-gold/50 transition-colors">
+                    <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-brand-gold to-transparent"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="px-2 py-1 bg-brand-gold/20 text-brand-gold text-xs font-bold rounded mb-2 inline-block">ثانوية (29%)</span>
+                            <h3 class="font-bold text-xl text-white">حملة حذف المحتوى</h3>
+                        </div>
+                        <div class="text-xl font-black text-white">1,000 <span class="text-xs font-normal text-slate-400">ر.س</span></div>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-4">الهدف: توليد عملاء محتملين (Leads / B2B & B2C).</p>
+                    <div class="space-y-2">
+                        <span class="inline-block px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">حذف صور من جوجل</span>
+                        <span class="inline-block px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">إزالة محتوى مسيء</span>
+                        <span class="inline-block px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">تنظيف سمعة رقمية</span>
+                    </div>
+                </div>
+
+                <!-- Branding Campaign -->
+                <div class="glass-card p-8 rounded-3xl reveal delay-200 relative overflow-hidden group hover:border-brand-blue/50 transition-colors">
+                    <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-brand-blue to-transparent"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="px-2 py-1 bg-brand-blue/20 text-brand-blue text-xs font-bold rounded mb-2 inline-block">استدامة (14%)</span>
+                            <h3 class="font-bold text-xl text-white">حملة البراند</h3>
+                        </div>
+                        <div class="text-xl font-black text-white">500 <span class="text-xs font-normal text-slate-400">ر.س</span></div>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-4">الهدف: حماية العلامة التجارية وتصدر نتائج البحث.</p>
+                    <div class="space-y-2">
+                        <span class="inline-block px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">منصة delete</span>
+                        <span class="inline-block px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">موقع دليت</span>
+                        <span class="inline-block px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">delete.sa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extensions & Negatives -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal delay-300">
+                <div class="glass-card p-6 rounded-2xl border border-white/5">
+                    <h4 class="font-bold text-white mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        إضافات الإعلان (Extensions)
+                    </h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-2 text-sm text-slate-300"><span class="bg-brand-green/20 text-brand-green text-[10px] px-2 py-0.5 rounded">Call</span> رقم الطوارئ للاتصال المباشر.</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-300"><span class="bg-brand-green/20 text-brand-green text-[10px] px-2 py-0.5 rounded">Sitelink</span> روابط لـ "خدماتنا" و "الأسئلة الشائعة".</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-300"><span class="bg-brand-green/20 text-brand-green text-[10px] px-2 py-0.5 rounded">Callout</span> مميزات: "سرية تامة"، "متاح 24/7".</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-300"><span class="bg-brand-green/20 text-brand-green text-[10px] px-2 py-0.5 rounded">Location</span> مقر الخدمة في المملكة العربية السعودية.</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-red-500/20">
+                    <h4 class="font-bold text-white mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l-2-2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        الكلمات السلبية المستبعدة (Negative Keywords)
+                    </h4>
+                    <p class="text-xs text-slate-400 mb-3">فلترة الزيارات الوهمية لتقليل التكلفة واستهداف ذوي النية الحقيقية فقط.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-200">مجاني</span>
+                        <span class="px-2 py-1 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-200">برنامج</span>
+                        <span class="px-2 py-1 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-200">تطبيق</span>
+                        <span class="px-2 py-1 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-200">كيف أعمل ابتزاز</span>
+                        <span class="px-2 py-1 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-200">أخبار</span>
+                        <span class="px-2 py-1 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-200">أفلام</span>
+                        <span class="px-2 py-1 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-200">قصص</span>
+                        <span class="px-2 py-1 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-200">وظائف</span>
+                        <span class="px-2 py-1 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-200">توظيف</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 px-6 relative z-10">
+        <!-- إضافة غلاف لتقييد الـ Blur ومنعه من التمدد خارج القسم والتسبب بظهور مساحة تحت الفوتر -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute inset-0 bg-brand-blue/5 blur-[100px] rounded-full translate-y-1/2"></div>
+        </div>
+        <div class="max-w-4xl mx-auto text-center reveal relative">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">الاستثمار في نجاح منصتكم</h2>
+            <p class="text-slate-400 mb-12">باقة متكاملة تضمن إطلاق المنصة تقنياً (WordPress)، وتصدرها في محركات البحث (SEO)، وتحقيق أعلى عائد من الحملات الإعلانية (Google Ads).</p>
+            
+            <div class="glass-card relative p-1 lg:p-2 rounded-[2.5rem] overflow-hidden group">
+                <!-- Glowing effect behind card -->
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-blue via-brand-purple to-brand-blue opacity-50 blur-2xl group-hover:opacity-80 transition-opacity duration-700"></div>
+                
+                <div class="relative bg-navy-900 rounded-[2.3rem] p-8 md:p-14 z-10 border border-white/10 shadow-2xl">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-red-600 to-red-500 text-white text-sm font-bold px-6 py-2 rounded-bl-2xl rounded-tr-[2.3rem] shadow-lg">
+                        عرض حصري
+                    </div>
+
+                    <h3 class="text-3xl font-black mb-4">الباقة الشاملة (Full-Stack Package)</h3>
+                    <p class="text-slate-400 mb-8 text-sm max-w-lg mx-auto leading-relaxed">
+                        تشمل: إعادة هيكلة وتصميم موقع WordPress كامل + خطة وتنفيذ وإدارة الـ SEO لمدة 3 أشهر + هيكلة وإدارة الحملات الإعلانية (Media Buying) لمدة 3 أشهر.
+                    </p>
+
+                    <div class="flex items-center justify-center gap-6 mb-10">
+                        <div class="text-3xl text-slate-500 line-through decoration-red-500/70 decoration-4">13,000 ر.س</div>
+                        <div class="text-6xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-300 drop-shadow-lg">
+                            10,000 <span class="text-2xl font-bold text-slate-400">ر.س</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto mb-12 text-right">
+                        <div class="flex items-center gap-4 text-slate-200 bg-white/5 hover:bg-white/10 transition-colors p-4 rounded-2xl border border-white/5">
+                            <div class="w-8 h-8 rounded-full bg-brand-blue/20 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <span class="font-medium text-sm">تصميم وبرمجة WordPress حديث</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-slate-200 bg-white/5 hover:bg-white/10 transition-colors p-4 rounded-2xl border border-white/5">
+                            <div class="w-8 h-8 rounded-full bg-brand-purple/20 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4 text-brand-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <span class="font-medium text-sm">حل كافة الأخطاء وكتابة 30 مقال</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-slate-200 bg-white/5 hover:bg-white/10 transition-colors p-4 rounded-2xl border border-white/5">
+                            <div class="w-8 h-8 rounded-full bg-brand-green/20 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <span class="font-medium text-sm">إدارة وتطوير الـ SEO (لمدة 3 أشهر)</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-slate-200 bg-white/5 hover:bg-white/10 transition-colors p-4 rounded-2xl border border-white/5">
+                            <div class="w-8 h-8 rounded-full bg-brand-gold/20 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <span class="font-medium text-sm">إدارة حملات Google Ads (لمدة 3 أشهر)</span>
+                        </div>
+                    </div>
+
+                    <a href="https://api.whatsapp.com/send/?phone=%2B966549988810&text&type=phone_number&app_absent=0" target="_blank" class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-brand-blue to-indigo-600 hover:from-brand-blue hover:to-brand-blue text-white font-bold text-lg py-5 px-12 rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(56,189,248,0.4)] hover:scale-105 w-full sm:w-auto">
+                        اعتماد الخطة والبدء فوراً
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-white/5 bg-navy-900/50 backdrop-blur-md pt-16 pb-6 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto text-center">
+            <!-- استبدال النص بشعار Richline في الفوتر وتفعيل النقر مع Hover Animation -->
+            <a href="https://richline.sa/" target="_blank" class="inline-block group mb-6">
+                <img src="https://i.postimg.cc/Fzy9mgVT/imgi-1-Asset-1.png" alt="Richline Logo" class="h-16 w-auto mx-auto object-contain drop-shadow-[0_0_15px_rgba(56,189,248,0.2)] transition-all duration-300 transform group-hover:scale-110 group-hover:drop-shadow-[0_0_25px_rgba(56,189,248,0.6)]">
+            </a>
+            
+            <p class="text-slate-400 mb-8 max-w-md mx-auto text-sm leading-relaxed">
+                تم إعداد هذه الخطة الاستراتيجية بواسطة وكالة ريتشلاين (Richline).
+                نعمل على بناء نجاحك الرقمي بدقة واحترافية.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-6 md:gap-16 mb-8 text-xs font-bold text-slate-400 uppercase tracking-[0.2em]">
+                <a href="https://richline.sa/" target="_blank" class="hover:text-brand-blue transition-colors hover:scale-110 transform duration-300">الموقع الرسمي</a>
+                <a href="https://api.whatsapp.com/send/?phone=%2B966549988810&text&type=phone_number&app_absent=0" target="_blank" class="hover:text-brand-blue transition-colors hover:scale-110 transform duration-300">تواصل معنا</a>
+            </div>
+
+            <div class="pt-8 border-t border-white/5">
+                <p class="text-[10px] text-slate-500 font-bold tracking-[0.3em] uppercase">
+                    POWERED BY <span class="text-brand-blue">RICHLINE AGENCY</span> &copy; 2024
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send/?phone=%2B966549988810&text&type=phone_number&app_absent=0" target="_blank" class="fixed bottom-6 left-6 z-[100] w-16 h-16 rounded-full bg-navy-800 shadow-[0_0_20px_rgba(56,189,248,0.3)] flex items-center justify-center group border border-white/10 hover:border-brand-blue/50 transition-all duration-300 animate-float-btn" aria-label="تواصل معنا عبر واتساب">
+        <div class="absolute inset-0 rounded-full bg-brand-blue/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-md"></div>
+        <img src="https://i.postimg.cc/nc3ymPr9/imgi-2-Asset-1.jpg" alt="Richline WhatsApp" class="w-9 h-9 object-contain rounded transform group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300 relative z-10">
+    </a>
+
+    <script>
+        // Simple Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Run once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-navy-900/90', 'backdrop-blur-lg', 'border-b', 'border-white/10', 'shadow-lg');
+                header.classList.remove('border-b-0', 'border-white/5');
+            } else {
+                header.classList.remove('bg-navy-900/90', 'backdrop-blur-lg', 'border-b', 'border-white/10', 'shadow-lg');
+                header.classList.add('border-b-0', 'border-white/5');
+            }
+        });
+    </script>
+</body>
+</html>
